@@ -20,20 +20,20 @@ export function IdealForGrid({
     <div
       className={
         variant === "grey"
-          ? "mt-12 bg-slate-50 py-10 sm:py-12"
-          : "mt-12 bg-white py-10 sm:py-12"
+          ? "mt-8 bg-slate-50 py-7 sm:py-8"
+          : "mt-8 bg-white py-7 sm:py-8"
       }
     >
-      <p className="mb-8 text-center text-sm font-semibold text-slate-800 sm:text-base">
+      <p className="mb-5 text-center text-sm font-semibold text-slate-800 sm:text-base">
         {title}
       </p>
-      <div className="mx-auto flex max-w-[1100px] flex-wrap items-start justify-center gap-x-6 gap-y-8 px-4 sm:gap-x-10 lg:gap-x-14">
+      <div className="mx-auto flex max-w-[1100px] flex-wrap items-start justify-center gap-x-5 gap-y-6 px-4 sm:gap-x-8 lg:gap-x-10">
         {items.map((item) => (
           <div
             key={item.label}
-            className="flex w-[7.5rem] flex-col items-center gap-3 text-center sm:w-32 lg:w-36"
+            className="flex w-[7rem] flex-col items-center gap-2 text-center sm:w-28 lg:w-32"
           >
-            <div className="flex h-14 w-14 items-center justify-center text-brand-600 sm:h-16 sm:w-16 [&_svg]:h-10 [&_svg]:w-10 sm:[&_svg]:h-12 sm:[&_svg]:w-12">
+            <div className="flex h-12 w-12 items-center justify-center text-brand-600 sm:h-14 sm:w-14 [&_svg]:h-9 [&_svg]:w-9 sm:[&_svg]:h-10 sm:[&_svg]:w-10">
               {item.icon}
             </div>
             <span className="text-xs leading-snug text-slate-700 sm:text-sm">

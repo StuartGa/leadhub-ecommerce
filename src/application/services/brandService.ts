@@ -3,7 +3,7 @@ import { fetchCmsBrands } from "../../infrastructure/cms/cmsBrandRepository";
 import { brands } from "../../infrastructure/data/brands";
 
 /** Brands hidden from the public catalog (removed from local data but may still exist in CMS). */
-const EXCLUDED_BRAND_NAMES = new Set(["Custom Culinary"]);
+const EXCLUDED_BRAND_NAMES = new Set(["Custom Culinary", "Sesajal"]);
 
 function filterVisibleBrands(allBrands: Brand[]): Brand[] {
   return allBrands.filter((brand) => !EXCLUDED_BRAND_NAMES.has(brand.name));

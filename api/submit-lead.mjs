@@ -181,9 +181,9 @@ export default async function handler(req, res) {
   };
 
   let ghlSent = false;
-  const ghlFailureBlocksRequest = !skipGhl && source !== "landing-horeca";
 
-  if (webhookUrl) {
+  // GHL is best-effort. Never block quote/landing email delivery on webhook failure.
+  if (webhookUrl && !skipGhl) {
     try {
       const response = await fetch(webhookUrl, {
         method: "POST",
@@ -193,19 +193,19 @@ export default async function handler(req, res) {
 
       if (response.ok) {
         ghlSent = true;
-      } else if (ghlFailureBlocksRequest) {
-        res.status(502).json({ success: false, message: "Upstream error" });
-        return;
+      } else {
+        console.error(`GHL webhook failed (${response.status}) for source=${source}`);
       }
-    } catch {
-      if (ghlFailureBlocksRequest) {
-        res.status(502).json({ success: false, message: "Upstream error" });
-        return;
-      }
+    } catch (error) {
+      console.error(
+        "GHL webhook error:",
+        error instanceof Error ? error.message : error,
+      );
     }
   }
 
   let emailSent = false;
+  const shouldSendQuoteEmail = source !== "landing-horeca" && Boolean(quoteItems?.length);
 
   if (source === "landing-horeca") {
     try {
@@ -216,15 +216,14 @@ export default async function handler(req, res) {
         replyTo: sanitized.email,
       });
       emailSent = emailResult.sent;
-    } catch {
-      if (ghlSent) {
-        // Lead already reached GHL; email failure should not block success.
-      } else {
+    } catch (error) {
+      console.error("Landing lead email failed:", error instanceof Error ? error.message : error);
+      if (!ghlSent) {
         res.status(502).json({ success: false, message: "Email delivery failed" });
         return;
       }
     }
-  } else if (quoteItems?.length) {
+  } else if (shouldSendQuoteEmail) {
     try {
       const emailResult = await sendQuoteRequestEmail({
         subject: quoteMeta.subject,
@@ -232,10 +231,9 @@ export default async function handler(req, res) {
         replyTo: sanitized.email,
       });
       emailSent = emailResult.sent;
-    } catch {
-      if (ghlSent) {
-        // Lead already reached GHL; email failure should not block success.
-      } else {
+    } catch (error) {
+      console.error("Quote request email failed:", error instanceof Error ? error.message : error);
+      if (!ghlSent) {
         res.status(502).json({ success: false, message: "Email delivery failed" });
         return;
       }
@@ -246,8 +244,8 @@ export default async function handler(req, res) {
     res.status(503).json({
       success: false,
       message:
-        source === "landing-horeca"
-          ? "Configure GHL_LANDING_WEBHOOK_URL or RESEND_API_KEY for landing notifications"
+        source === "landing-horeca" || shouldSendQuoteEmail
+          ? "Configure MAIL_RELAY_URL/MAIL_RELAY_SECRET (cPanel), SMTP, BREVO_API_KEY, or RESEND_API_KEY"
           : webhookUrl
             ? "Lead service unavailable"
             : "Configure GHL_WEBHOOK_URL or submit a quote with products in cart",

@@ -1,8 +1,7 @@
 /**
  * Canonical base URL for the site.
- * Update to "https://sanpatric.mx" when the production domain goes live.
  */
-export const CANONICAL_BASE = "https://stuartga.github.io/leadhub-ecommerce";
+export const CANONICAL_BASE = "https://www.alimentosconvenientes.com.mx";
 
 export const DEFAULT_OG_IMAGE = `${CANONICAL_BASE}/og-image.png`;
 

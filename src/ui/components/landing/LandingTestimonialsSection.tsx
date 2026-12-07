@@ -41,7 +41,11 @@ function StarRating() {
 
 export function LandingTestimonialsSection() {
   return (
-    <section className="relative overflow-hidden py-16 sm:py-20">
+    <section
+      data-track-section="testimonials"
+      data-track-label="Testimonios"
+      className="relative overflow-hidden py-10 sm:py-12"
+    >
       <img
         src={LANDING_ASSETS.testimonialsBg}
         alt=""
@@ -55,19 +59,19 @@ export function LandingTestimonialsSection() {
           La confianza de nuestros clientes nos respalda.
         </h2>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
           {TESTIMONIALS.map((testimonial) => (
             <blockquote key={testimonial.author} className="text-center">
               <p className="text-sm italic leading-relaxed text-white sm:text-[0.9375rem]">
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
-              <footer className="mt-6">
+              <footer className="mt-4">
                 <cite className="not-italic">
                   <p className="text-sm font-semibold text-white">
                     {testimonial.author}, {testimonial.role}
                   </p>
                 </cite>
-                <div className="mt-3">
+                <div className="mt-2">
                   <StarRating />
                 </div>
               </footer>

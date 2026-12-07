@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Especificación Técnica de Hosting — Alimentos Convenientes San Patric</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 22mm 20mm 24mm 20mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.55;
+        color: #1e293b;
+        margin: 0;
+        padding: 0;
+      }
+
+      .cover {
+        border-bottom: 3px solid #500021;
+        padding-bottom: 18px;
+        margin-bottom: 28px;
+      }
+
+      .cover-label {
+        font-size: 9pt;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-size: 21pt;
+        line-height: 1.2;
+        color: #500021;
+        margin: 0 0 10px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        font-size: 12pt;
+        color: #475569;
+        margin: 0;
+      }
+
+      .meta {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 24px;
+        font-size: 9.5pt;
+      }
+
+      .meta dt {
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .meta dd {
+        margin: 0 0 6px;
+        color: #475569;
+      }
+
+      h2 {
+        font-size: 13pt;
+        color: #500021;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 6px;
+        margin: 26px 0 12px;
+        page-break-after: avoid;
+      }
+
+      h3 {
+        font-size: 11pt;
+        color: #334155;
+        margin: 18px 0 8px;
+        page-break-after: avoid;
+      }
+
+      p {
+        margin: 0 0 10px;
+      }
+
+      ul {
+        margin: 0 0 12px;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 5px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 16px;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+      }
+
+      th,
+      td {
+        border: 1px solid #cbd5e1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #f8fafc;
+        color: #334155;
+        font-weight: 600;
+      }
+
+      .note {
+        background: #f8fafc;
+        border-left: 4px solid #b12455;
+        padding: 12px 14px;
+        margin: 14px 0;
+        font-size: 9.5pt;
+      }
+
+      .note strong {
+        color: #500021;
+      }
+
+      .check-yes {
+        color: #166534;
+        font-weight: 600;
+      }
+
+      .check-no {
+        color: #991b1b;
+        font-weight: 600;
+      }
+
+      .footer {
+        margin-top: 32px;
+        padding-top: 12px;
+        border-top: 1px solid #e2e8f0;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="cover">
+      <p class="cover-label">Documento técnico para proveedor de hosting</p>
+      <h1>Especificación Técnica de Plataforma Web</h1>
+      <p class="subtitle">Alimentos Convenientes San Patric — Sitio corporativo B2B y landing HORECA</p>
+      <dl class="meta">
+        <dt>Empresa</dt>
+        <dd>Alimentos Convenientes San Patric</dd>
+        <dt>Fecha de emisión</dt>
+        <dd>11 de agosto de 2026</dd>
+        <dt>Versión del documento</dt>
+        <dd>1.0</dd>
+        <dt>URL temporal de producción</dt>
+        <dd>https://stuartga.github.io/leadhub-ecommerce/</dd>
+        <dt>Dominio planeado</dt>
+        <dd>sanpatric.mx (pendiente de configuración)</dd>
+        <dt>Repositorio de código</dt>
+        <dd>https://github.com/StuartGa/leadhub-ecommerce</dd>
+      </dl>
+    </header>
+
+    <section>
+      <h2>1. Objeto del documento</h2>
+      <p>
+        El presente documento describe las características técnicas de la plataforma
+        web de Alimentos Convenientes San Patric, con el fin de que el proveedor de
+        hosting pueda determinar el tipo de servicio, infraestructura y respaldo
+        adecuados para su publicación en un dominio propio.
+      </p>
+      <p>
+        Este documento responde específicamente a las siguientes consultas:
+      </p>
+      <ul>
+        <li>Características de la plataforma tecnológica.</li>
+        <li>Si el sitio está construido con WordPress, otro CMS tradicional o código a medida.</li>
+        <li>Si es necesario generar copias de seguridad desde el servidor o si el proyecto ya cuenta con repositorio.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Resumen ejecutivo</h2>
+      <div class="note">
+        <strong>Conclusión principal:</strong> La plataforma <strong>no utiliza WordPress</strong>.
+        Se trata de una aplicación web desarrollada con <strong>código a medida</strong>
+        (React + TypeScript), compilada a archivos estáticos para su publicación.
+        El contenido editable se administra en un CMS en la nube (Sanity.io), independiente
+        del hosting del sitio web. El código fuente ya se encuentra versionado en un
+        repositorio Git; por lo tanto, <strong>no se requiere un esquema de respaldo
+        tradicional de servidor tipo WordPress/cPanel</strong> para preservar el sitio.
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Descripción general de la plataforma</h2>
+      <p>
+        El proyecto comprende un sitio web corporativo B2B y una landing page de campaña
+        HORECA, integrados en una misma aplicación frontend. Ambos comparten la misma
+        base tecnológica y se despliegan como un único sitio estático.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Propiedad</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tipo de aplicación</td>
+            <td>SPA (Single Page Application) — frontend estático</td>
+          </tr>
+          <tr>
+            <td>Framework frontend</td>
+            <td>React 19 + TypeScript 6</td>
+          </tr>
+          <tr>
+            <td>Herramienta de compilación</td>
+            <td>Vite 8</td>
+          </tr>
+          <tr>
+            <td>Estilos</td>
+            <td>Tailwind CSS v4</td>
+          </tr>
+          <tr>
+            <td>Enrutamiento</td>
+            <td>React Router DOM v7 (carga diferida por rutas)</td>
+          </tr>
+          <tr>
+            <td>Validación de formularios</td>
+            <td>React Hook Form + Zod</td>
+          </tr>
+          <tr>
+            <td>CMS de contenido</td>
+            <td>Sanity v3 (headless, alojado en Sanity.io)</td>
+          </tr>
+          <tr>
+            <td>Integración CRM</td>
+            <td>GoHighLevel (webhooks HTTP)</td>
+          </tr>
+          <tr>
+            <td>Analytics</td>
+            <td>Google Tag Manager, GA4 y Meta Pixel (opcionales)</td>
+          </tr>
+          <tr>
+            <td>Despliegue actual</td>
+            <td>GitHub Actions → GitHub Pages</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3.1 Rutas publicadas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Ruta</th>
+            <th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>/</td><td>Sitio principal corporativo B2B</td></tr>
+          <tr><td>/horeca</td><td>Landing page de campaña HORECA</td></tr>
+          <tr><td>/productos</td><td>Catálogo de productos</td></tr>
+          <tr><td>/marcas</td><td>Directorio de marcas</td></tr>
+          <tr><td>/contact</td><td>Formulario de contacto</td></tr>
+          <tr><td>/cotizacion</td><td>Solicitud de cotización</td></tr>
+          <tr><td>Otras rutas</td><td>Blog, cobertura, nosotros, vacantes, fichas de producto</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="page-break">
+      <h2>4. ¿WordPress u otro CMS tradicional?</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tecnología</th>
+            <th>¿Aplica?</th>
+            <th>Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>WordPress</td>
+            <td class="check-no">No</td>
+            <td>No se utiliza WordPress ni plugins de WordPress.</td>
+          </tr>
+          <tr>
+            <td>CMS tradicional en servidor (Joomla, Drupal, etc.)</td>
+            <td class="check-no">No</td>
+            <td>No aplica.</td>
+          </tr>
+          <tr>
+            <td>CMS headless (Sanity.io)</td>
+            <td class="check-yes">Sí</td>
+            <td>Gestiona productos, marcas y blog. Alojado en la nube de Sanity; no requiere instalación en el hosting del sitio.</td>
+          </tr>
+          <tr>
+            <td>Código a medida (React/TypeScript)</td>
+            <td class="check-yes">Sí</td>
+            <td>Frontend desarrollado específicamente para San Patric.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Requerimientos de hosting</h2>
+      <p>
+        Una vez compilada la aplicación, el resultado de despliegue es un conjunto de
+        archivos estáticos (HTML, CSS, JavaScript, imágenes y fuentes). Por ello, el
+        hosting requerido es de tipo <strong>estático o CDN</strong>, no de aplicaciones
+        dinámicas tradicionales.
+      </p>
+
+      <h3>5.1 Requerimientos mínimos</h3>
+      <ul>
+        <li>Publicación de archivos estáticos (HTML, CSS, JS, imágenes).</li>
+        <li>Certificado SSL / HTTPS.</li>
+        <li>Soporte para dominio personalizado (<code>sanpatric.mx</code> y subdominios si aplica).</li>
+        <li>Soporte para enrutamiento SPA (redirección de rutas internas hacia <code>index.html</code> o equivalente).</li>
+        <li>CDN recomendado para rendimiento y disponibilidad.</li>
+      </ul>
+
+      <h3>5.2 Servicios NO requeridos en el hosting web</h3>
+      <ul>
+        <li>PHP</li>
+        <li>Base de datos MySQL / MariaDB / PostgreSQL para el sitio</li>
+        <li>WordPress ni panel de administración de contenido en servidor</li>
+        <li>Servidor Node.js en producción (Node solo se usa en el proceso de compilación)</li>
+        <li>Correo transaccional integrado al hosting (los formularios envían datos a GoHighLevel)</li>
+      </ul>
+
+      <h3>5.3 Perfil de hosting recomendado</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Opción</th>
+            <th>Compatibilidad</th>
+            <th>Comentario</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hosting estático / CDN (Netlify, Vercel, Cloudflare Pages, AWS S3+CloudFront)</td>
+            <td class="check-yes">Recomendado</td>
+            <td>Ideal para este tipo de arquitectura.</td>
+          </tr>
+          <tr>
+            <td>Hosting compartido con PHP/WordPress</td>
+            <td class="check-no">No recomendado</td>
+            <td>No corresponde al stack tecnológico del proyecto.</td>
+          </tr>
+          <tr>
+            <td>VPS con stack LAMP</td>
+            <td class="check-no">No necesario</td>
+            <td>Solo sería útil si se desea alojar otros servicios adicionales.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>5.4 Recursos estimados</h3>
+      <p>
+        Por tratarse de un sitio corporativo B2B con tráfico moderado, un plan básico
+        de hosting estático con SSL, almacenamiento de entre 1 GB y 5 GB, y CDN suele
+        ser suficiente. No se prevé carga de procesamiento en servidor propio.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Copias de seguridad y control de versiones</h2>
+      <p>
+        El proyecto ya cuenta con repositorio de código fuente. La estrategia de
+        respaldo no depende de copias manuales del servidor web de producción.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Activo</th>
+            <th>Ubicación</th>
+            <th>Mecanismo de respaldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Código fuente del sitio</td>
+            <td>Repositorio GitHub</td>
+            <td>Control de versiones Git (historial de commits y ramas)</td>
+          </tr>
+          <tr>
+            <td>Contenido editable (productos, marcas, blog)</td>
+            <td>Sanity.io (CMS en la nube)</td>
+            <td>Respaldo administrado por Sanity; independiente del hosting web</td>
+          </tr>
+          <tr>
+            <td>Leads y formularios</td>
+            <td>GoHighLevel (CRM)</td>
+            <td>Respaldo y gestión en plataforma GHL</td>
+          </tr>
+          <tr>
+            <td>Archivos publicados (dist/)</td>
+            <td>Servidor de hosting / CDN</td>
+            <td>Regenerables en cada despliegue a partir del repositorio</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Respuesta directa al proveedor:</strong> No es necesario contratar un
+        plan de hosting basado en respaldos de servidor tipo WordPress/cPanel para
+        preservar el sitio. La copia de seguridad del código está en GitHub; el contenido
+        editorial está en Sanity; los leads están en GoHighLevel.
+      </div>
+    </section>
+
+    <section class="page-break">
+      <h2>7. Proceso de despliegue y publicación</h2>
+      <p>El flujo actual de publicación es el siguiente:</p>
+      <ol>
+        <li>Se actualiza el código en el repositorio GitHub.</li>
+        <li>GitHub Actions ejecuta la compilación automática (<code>npm ci</code> + <code>npm run build</code>).</li>
+        <li>Se genera la carpeta <code>dist/</code> con los archivos estáticos finales.</li>
+        <li>Los archivos se publican en GitHub Pages (actualmente) o en el hosting definitivo seleccionado.</li>
+      </ol>
+      <p>
+        Para migrar a un hosting comercial, bastará con apuntar el dominio
+        <code>sanpatric.mx</code> al nuevo proveedor y publicar el contenido de
+        <code>dist/</code>, configurando las redirecciones necesarias para rutas SPA.
+      </p>
+
+      <h3>7.1 Servicios externos (fuera del hosting web)</h3>
+      <p>Los siguientes servicios operan en la nube y no requieren instalación en el servidor del sitio:</p>
+      <ul>
+        <li><strong>Sanity.io</strong> — administración de catálogo, marcas y blog.</li>
+        <li><strong>GoHighLevel</strong> — recepción de leads desde formularios web.</li>
+        <li><strong>Google Tag Manager / GA4 / Meta Pixel</strong> — medición y marketing digital (opcional).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Recomendación para cotización de hosting</h2>
+      <p>Para efectos de cotización, se sugiere solicitar al proveedor un servicio con las siguientes características:</p>
+      <ul>
+        <li>Hosting estático o CDN con SSL incluido.</li>
+        <li>Configuración de dominio personalizado (<code>sanpatric.mx</code>).</li>
+        <li>Soporte para aplicaciones de una sola página (SPA routing).</li>
+        <li>Despliegue por FTP/SFTP, CLI o integración CI/CD (preferible).</li>
+        <li>Sin requerimiento de PHP, MySQL ni WordPress.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. Contacto técnico</h2>
+      <p>
+        Para aclaraciones adicionales sobre arquitectura, migración de dominio o
+        requerimientos de despliegue, favor de contactar al equipo de desarrollo
+        responsable del repositorio indicado en la portada de este documento.
+      </p>
+    </section>
+
+    <footer class="footer">
+      Documento generado con fines informativos para selección de servicios de hosting.
+      Alimentos Convenientes San Patric — Confidencial uso interno y proveedores.
+    </footer>
+  </body>
+</html>

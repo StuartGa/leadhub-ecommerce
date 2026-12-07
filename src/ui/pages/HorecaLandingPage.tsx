@@ -1,5 +1,7 @@
 import { useDocumentTitle } from "../../application/hooks/useDocumentTitle";
+import { useHorecaTrackingBootstrap } from "../../application/hooks/useHorecaTrackingBootstrap";
 import { useJsonLd } from "../../application/hooks/useJsonLd";
+import { useSectionViewTracking } from "../../application/hooks/useSectionViewTracking";
 import { CANONICAL_BASE } from "../../application/constants/seo";
 import { LandingBrandsStrip } from "../components/landing/LandingBrandsStrip";
 import { LandingCoverageSection } from "../components/landing/LandingCoverageSection";
@@ -32,13 +34,20 @@ export function HorecaLandingPage() {
     },
   });
 
+  useHorecaTrackingBootstrap();
+  useSectionViewTracking();
+
   return (
     <div className="flex flex-col overflow-x-clip overscroll-y-none bg-white text-slate-900 antialiased">
       <main>
         <div className="flex flex-col lg:max-h-[100dvh] lg:min-h-[100dvh] lg:overflow-hidden">
           <LandingHeroSection />
           <LandingBrandsStrip />
-          <section className="border-b border-slate-100 bg-gradient-to-b from-slate-50/60 to-white px-4 pb-6 pt-3 sm:px-6 lg:hidden">
+          <section
+            data-track-section="form_mobile"
+            data-track-label="Formulario móvil"
+            className="border-b border-slate-100 bg-gradient-to-b from-slate-50/60 to-white px-4 pb-4 pt-2 sm:px-6 lg:hidden"
+          >
             <LeadForm compact />
           </section>
         </div>

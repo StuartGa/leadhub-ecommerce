@@ -34,9 +34,13 @@ function StateColumn({ states }: { states: string[] }) {
 
 export function LandingCoverageSection() {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section
+      data-track-section="coverage"
+      data-track-label="Cobertura"
+      className="bg-white py-10 sm:py-12"
+    >
       <div className="mx-auto max-w-[1200px] px-6">
-        <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <h2 className="text-2xl font-bold text-brand-800 sm:text-[1.75rem]">
               Cobertura en México

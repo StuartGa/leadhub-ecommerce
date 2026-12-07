@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Propuesta Comercial — Sitio Web SFO</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 20mm 18mm 22mm 18mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.55;
+        color: #1e293b;
+        margin: 0;
+        padding: 0;
+      }
+
+      .cover {
+        border-bottom: 3px solid #0b1f3a;
+        padding-bottom: 18px;
+        margin-bottom: 26px;
+      }
+
+      .cover-accent {
+        height: 6px;
+        background: linear-gradient(90deg, #0b1f3a 0%, #00a8e8 100%);
+        margin: -0.1px 0 18px;
+      }
+
+      .cover-label {
+        font-size: 9pt;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-size: 20pt;
+        line-height: 1.2;
+        color: #0b1f3a;
+        margin: 0 0 8px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        font-size: 12pt;
+        color: #475569;
+        margin: 0;
+      }
+
+      .meta {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 24px;
+        font-size: 9.5pt;
+      }
+
+      .meta dt {
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .meta dd {
+        margin: 0 0 6px;
+        color: #475569;
+      }
+
+      h2 {
+        font-size: 12.5pt;
+        color: #0b1f3a;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 6px;
+        margin: 24px 0 10px;
+        page-break-after: avoid;
+      }
+
+      h3 {
+        font-size: 11pt;
+        color: #334155;
+        margin: 16px 0 6px;
+        page-break-after: avoid;
+      }
+
+      p {
+        margin: 0 0 10px;
+      }
+
+      ul {
+        margin: 0 0 12px;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 4px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 14px;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+      }
+
+      th,
+      td {
+        border: 1px solid #cbd5e1;
+        padding: 7px 9px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #f1f5f9;
+        color: #0b1f3a;
+        font-weight: 600;
+      }
+
+      .price-box {
+        background: #0b1f3a;
+        color: #fff;
+        border-radius: 8px;
+        padding: 16px 18px;
+        margin: 14px 0 18px;
+        page-break-inside: avoid;
+      }
+
+      .price-box h3 {
+        color: #7dd3fc;
+        margin: 0 0 6px;
+        font-size: 10pt;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+
+      .price-main {
+        font-size: 22pt;
+        font-weight: 700;
+        margin: 0 0 4px;
+        color: #fff;
+      }
+
+      .price-sub {
+        font-size: 9.5pt;
+        color: #cbd5e1;
+        margin: 0;
+      }
+
+      .note {
+        background: #f0f9ff;
+        border-left: 4px solid #00a8e8;
+        padding: 11px 13px;
+        margin: 12px 0;
+        font-size: 9.5pt;
+      }
+
+      .note strong {
+        color: #0b1f3a;
+      }
+
+      .warn {
+        background: #fff7ed;
+        border-left: 4px solid #ea580c;
+        padding: 11px 13px;
+        margin: 12px 0;
+        font-size: 9.5pt;
+      }
+
+      .footer {
+        margin-top: 28px;
+        padding-top: 12px;
+        border-top: 1px solid #e2e8f0;
+        font-size: 8.5pt;
+        color: #64748b;
+      }
+
+      .sig-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 36px;
+        page-break-inside: avoid;
+      }
+
+      .sig-line {
+        border-top: 1px solid #94a3b8;
+        padding-top: 8px;
+        font-size: 9pt;
+        color: #475569;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+      .check {
+        color: #166534;
+        font-weight: 600;
+      }
+
+      .cross {
+        color: #991b1b;
+        font-weight: 600;
+      }
+
+      .amount {
+        white-space: nowrap;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cover-accent"></div>
+    <header class="cover">
+      <p class="cover-label">Propuesta comercial de desarrollo web</p>
+      <h1>Sitio Web Corporativo B2B</h1>
+      <p class="subtitle">SFO — Sistemas de Filtración Orión</p>
+      <dl class="meta">
+        <dt>Cliente</dt>
+        <dd>Sistemas de Filtración Orión (SFO)</dd>
+        <dt>Fecha de emisión</dt>
+        <dd>3 de septiembre de 2026</dd>
+        <dt>Versión del documento</dt>
+        <dd>1.0</dd>
+        <dt>Vigencia de la propuesta</dt>
+        <dd>30 días naturales a partir de la fecha de emisión</dd>
+        <dt>Tipo de proyecto</dt>
+        <dd>Sitio corporativo con captación de cotizaciones</dd>
+        <dt>Base de diseño</dt>
+        <dd>Mockups de alta fidelidad proporcionados por el cliente</dd>
+      </dl>
+    </header>
+
+    <section>
+      <h2>1. Objeto de la propuesta</h2>
+      <p>
+        Desarrollar e implementar el sitio web corporativo de SFO conforme a los diseños
+        entregados, con enfoque en generación de leads B2B mediante formularios de
+        cotización, presentación de productos, industrias atendidas y prueba social
+        (clientes y testimonios).
+      </p>
+      <p>
+        El alcance contempla <strong>implementación frontend fiel a los mockups</strong>,
+        formularios funcionales con notificación por correo, integración de WhatsApp y mapa,
+        optimización responsive y puesta en producción en el hosting del cliente.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Alcance incluido</h2>
+
+      <h3>2.1 Páginas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Página</th>
+            <th>Contenido principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Inicio</strong></td>
+            <td>
+              Hero, propuesta de valor, qué hacemos, productos destacados, industrias,
+              proceso de filtración, clientes y CTA final.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Nosotros</strong></td>
+            <td>
+              Historia / filosofía, valores, por qué elegir SFO, barra de indicadores y CTA.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Productos</strong></td>
+            <td>
+              Catálogo por categorías, producto destacado, detalle de línea (ej. papel
+              termosellable) y soluciones industriales.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Industrias</strong></td>
+            <td>
+              Grid de industrias, diagrama de proceso y ficha de industria (plantilla tipo
+              cervecera, reutilizable).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Clientes</strong></td>
+            <td>Estadísticas, logos, experiencia por industria, testimonios y CTA.</td>
+          </tr>
+          <tr>
+            <td><strong>Cotización / Contacto</strong></td>
+            <td>
+              Formulario completo, canales de contacto, ubicación, mapa y acceso a WhatsApp.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Legales</strong></td>
+            <td>Aviso de privacidad y términos (contenido base editable).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2.2 Funcionalidades</h3>
+      <ul>
+        <li>Header sticky con navegación y CTA “Cotiza ahora”.</li>
+        <li>Diseño responsive (desktop, tablet y móvil).</li>
+        <li>
+          Formulario de cotización con validación: nombre, empresa, correo, teléfono,
+          industria, aplicación, producto de interés, descripción y adjunto de archivos
+          (PDF/JPG/PNG, hasta 10&nbsp;MB).
+        </li>
+        <li>Envío de solicitud por correo al equipo comercial de SFO.</li>
+        <li>Confirmación visual al usuario tras el envío.</li>
+        <li>Enlaces a WhatsApp Business.</li>
+        <li>Mapa embebido de ubicación (Google Maps o equivalente).</li>
+        <li>SEO on-page básico (títulos, meta descripciones, sitemap, Open Graph).</li>
+        <li>Optimización de imágenes y rendimiento razonable de carga.</li>
+        <li>Deploy en hosting indicado por el cliente.</li>
+        <li>Hasta <strong>2 rondas de ajustes</strong> sobre el alcance acordado.</li>
+      </ul>
+
+      <h3>2.3 Entregables</h3>
+      <ul>
+        <li>Sitio web en producción conforme a diseño.</li>
+        <li>Código fuente del proyecto.</li>
+        <li>Credenciales / documentación breve de despliegue y formulario.</li>
+        <li>Capacitación corta (hasta 1 hora) para uso del formulario y cambios menores de contenido.</li>
+      </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section>
+      <h2>3. Fuera de alcance</h2>
+      <p>Los siguientes conceptos <strong>no están incluidos</strong> en el monto base:</p>
+      <ul>
+        <li>Diseño gráfico adicional o rediseño de mockups.</li>
+        <li>Producción o edición profesional de fotografía / video.</li>
+        <li>Redacción de copy definitivo (se implementa con textos provistos o placeholders).</li>
+        <li>CMS / panel de administración para editar productos, industrias o clientes.</li>
+        <li>E-commerce, carrito, pasarela de pago o catálogo transaccional.</li>
+        <li>Multiidioma.</li>
+        <li>Integraciones CRM (HubSpot, Salesforce, Zoho, etc.), salvo cotización aparte.</li>
+        <li>Dominio, hosting anual, certificados o cuentas de correo corporativo.</li>
+        <li>Campañas de Google Ads, Meta Ads o SEO continuo mensual.</li>
+        <li>Más de 2 rondas de cambios o cambios estructurales fuera del diseño aprobado.</li>
+      </ul>
+
+      <div class="note">
+        <strong>Fase 2 opcional (CMS):</strong> panel para que el cliente edite productos,
+        industrias, logos y testimonios sin tocar código.
+        Inversión estimada: <strong>$35,000 – $50,000 MXN</strong> · +2 semanas.
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Inversión y tiempos</h2>
+
+      <div class="price-box">
+        <h3>Paquete recomendado — Sitio + cotización</h3>
+        <p class="price-main">$115,000 MXN</p>
+        <p class="price-sub">
+          + IVA si aplica · Tiempo de desarrollo: 5 semanas · ~150 horas estimadas
+        </p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Detalle</th>
+            <th>Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Desarrollo frontend (6 páginas + componentes)</td>
+            <td>Implementación fiel a mockups, responsive, animaciones ligeras</td>
+            <td class="amount">$72,000</td>
+          </tr>
+          <tr>
+            <td>Formulario de cotización + backend</td>
+            <td>Validación, adjuntos, correo transaccional, anti-spam básico</td>
+            <td class="amount">$22,000</td>
+          </tr>
+          <tr>
+            <td>SEO, QA, deploy y capacitación</td>
+            <td>Metadatos, pruebas, puesta en producción, 1 h de handoff</td>
+            <td class="amount">$21,000</td>
+          </tr>
+          <tr>
+            <td><strong>Total paquete</strong></td>
+            <td><strong>Alcance de las secciones 2.1 a 2.3</strong></td>
+            <td class="amount"><strong>$115,000 MXN</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4.1 Cronograma estimado</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Semana</th>
+            <th>Actividades</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>
+              Kickoff, setup del proyecto, sistema de componentes (header, botones, tipografía,
+              colores) e Inicio.
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Nosotros, Productos y plantillas de detalle de producto.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Industrias, Clientes y páginas legales.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Formulario de cotización, correos, mapa, WhatsApp y responsive final.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>QA, 2 rondas de ajustes, SEO, deploy y entrega.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn">
+        <strong>Dependencia de contenido:</strong> textos finales, fotografías de producto,
+        logos de clientes y datos de contacto deben entregarse a más tardar en la semana 2.
+        Retrasos en contenido pueden extender el calendario 1–2 semanas sin modificar el
+        monto, salvo que impliquen retrabajo de diseño.
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Condiciones comerciales</h2>
+
+      <h3>5.1 Forma de pago</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Hito</th>
+            <th>Momento</th>
+            <th>Porcentaje</th>
+            <th>Monto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Anticipo</td>
+            <td>Al firmar / aceptar esta propuesta</td>
+            <td>50%</td>
+            <td class="amount">$57,500 MXN</td>
+          </tr>
+          <tr>
+            <td>Entrega final</td>
+            <td>Al publicar el sitio en producción y entregar código</td>
+            <td>50%</td>
+            <td class="amount">$57,500 MXN</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>5.2 Condiciones generales</h3>
+      <ul>
+        <li>La propuesta es válida por <strong>30 días naturales</strong>.</li>
+        <li>El desarrollo inicia al confirmarse el anticipo y la recepción de los mockups finales.</li>
+        <li>
+          Se consideran <strong>2 rondas de ajustes</strong> incluidas. Cambios adicionales o
+          fuera de alcance se cotizan por separado (tarifa orientativa: $850 – $1,200 MXN/hora).
+        </li>
+        <li>
+          El cliente es responsable de obtener derechos de uso de imágenes, logos de terceros y
+          textos.
+        </li>
+        <li>
+          Tras la entrega, correcciones de bugs atribuibles al desarrollo se atienden sin costo
+          durante <strong>15 días naturales</strong>.
+        </li>
+        <li>
+          El código y los activos implementados pasan a propiedad del cliente al liquidarse el
+          100% del proyecto.
+        </li>
+        <li>
+          Hosting, dominio y correos corporativos corren por cuenta del cliente (se puede
+          asesorar en la configuración).
+        </li>
+      </ul>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section>
+      <h2>6. Requisitos del cliente</h2>
+      <ul>
+        <li>Mockups finales aprobados (ya recibidos en esta cotización).</li>
+        <li>Logo en vector (SVG o AI) y guía de marca si existe.</li>
+        <li>Textos por página y datos de contacto (teléfono, WhatsApp, correo, dirección).</li>
+        <li>Fotografías de producto e industrias en alta resolución.</li>
+        <li>Logos de clientes autorizados para publicación.</li>
+        <li>Accesos a hosting / dominio / DNS y correo para envío de notificaciones.</li>
+        <li>Un interlocutor único para feedback y aprobaciones (evitar cuellos de botella).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Resumen ejecutivo</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Proyecto</td>
+            <td>Sitio web corporativo B2B SFO (6 páginas + legales)</td>
+          </tr>
+          <tr>
+            <td>Inversión</td>
+            <td class="amount"><strong>$115,000 MXN</strong> (+ IVA si aplica)</td>
+          </tr>
+          <tr>
+            <td>Tiempo</td>
+            <td><strong>5 semanas</strong> de desarrollo (calendario 5–6 semanas con revisiones)</td>
+          </tr>
+          <tr>
+            <td>Pago</td>
+            <td>50% anticipo · 50% contra entrega en producción</td>
+          </tr>
+          <tr>
+            <td>Incluye</td>
+            <td class="check">Diseño implementado, form de cotización con adjuntos, SEO básico, deploy</td>
+          </tr>
+          <tr>
+            <td>No incluye</td>
+            <td class="cross">CMS, e-commerce, fotos, copy, hosting anual, ads</td>
+          </tr>
+          <tr>
+            <td>Opcional Fase 2</td>
+            <td>CMS de contenidos · $35,000 – $50,000 MXN · +2 semanas</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Siguiente paso:</strong> confirmar aceptación de esta propuesta, realizar el
+        anticipo del 50% y agendar kickoff para iniciar en la fecha acordada.
+      </div>
+    </section>
+
+    <section>
+      <h2>8. Aceptación</h2>
+      <p>
+        Al firmar, el cliente acepta el alcance, montos, tiempos y condiciones descritos en este
+        documento (versión 1.0).
+      </p>
+
+      <div class="sig-grid">
+        <div class="sig-line">
+          <strong>Por el prestador</strong><br />
+          Nombre:<br />
+          Firma:<br />
+          Fecha:
+        </div>
+        <div class="sig-line">
+          <strong>Por el cliente — SFO</strong><br />
+          Nombre:<br />
+          Firma:<br />
+          Fecha:
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Documento confidencial — Propuesta comercial SFO v1.0 — Emitida el 3 de septiembre de 2026.
+      Vigencia: 30 días. Montos en pesos mexicanos (MXN). IVA adicional si aplica según régimen fiscal.
+    </footer>
+  </body>
+</html>

@@ -316,35 +316,6 @@
     "price": 252
   },
   {
-    "id": "local-493572",
-    "name": "Dona Base a Granel",
-    "slug": "dona-base-a-granel",
-    "sku": "493572",
-    "description": "Dona Base a Granel",
-    "brand": "Bimbo",
-    "category": "Reposteria y Postres",
-    "temperature": "Seco",
-    "inStock": true,
-    "tags": [
-      "Reposteria y Postres",
-      "Bimbo",
-      "temporada-dia-del-amor-y-la-amistad",
-      "temporada-dia-de-reyes",
-      "temporada-dia-del-nino",
-      "segmento-panaderias",
-      "segmento-reposterias",
-      "segmento-cafeterias"
-    ],
-    "imageUrl": "images/products/dona-base-a-granel/1.webp",
-    "gallery": [
-      "images/products/dona-base-a-granel/1.webp"
-    ],
-    "minOrderQty": 1,
-    "orderStep": 1,
-    "inventoryUnit": "unidad",
-    "price": 318
-  },
-  {
     "id": "local-34909MOL",
     "name": "Galletas Molida Sabor Vainilla",
     "slug": "galletas-molida-sabor-vainilla",
@@ -424,9 +395,9 @@
       "segmento-escuelas",
       "segmento-fast-food"
     ],
-    "imageUrl": "/images/product-placeholder.webp",
+    "imageUrl": "images/products/aceite-de-soya-vatel-pro/1.webp",
     "gallery": [
-      "/images/product-placeholder.webp"
+      "images/products/aceite-de-soya-vatel-pro/1.webp"
     ],
     "minOrderQty": 1,
     "orderStep": 1,
@@ -898,36 +869,6 @@
     "price": 332
   },
   {
-    "id": "local-10342",
-    "name": "Salsa BBQ Abal",
-    "slug": "salsa-bbq-abal",
-    "sku": "10342",
-    "description": "Salsa BBQ en Abal, Heinz Caja con 4 galones de 4 kilogramos",
-    "brand": "HEINZ",
-    "category": "Salsa y Aderezo",
-    "temperature": "Seco",
-    "inStock": true,
-    "tags": [
-      "Salsa y Aderezo",
-      "HEINZ",
-      "temporada-dia-del-padre",
-      "temporada-f1",
-      "segmento-fast-food",
-      "segmento-hoteles",
-      "segmento-restaurantes",
-      "segmento-bares",
-      "segmento-delivery"
-    ],
-    "imageUrl": "images/products/salsa-bbq-abal/1.webp",
-    "gallery": [
-      "images/products/salsa-bbq-abal/1.webp"
-    ],
-    "minOrderQty": 1,
-    "orderStep": 1,
-    "inventoryUnit": "unidad",
-    "price": 1072
-  },
-  {
     "id": "local-12254",
     "name": "Ketchup Heinz Pouch 3 kg",
     "slug": "ketchup-heinz-pouch-3-kg",
@@ -1290,35 +1231,6 @@
     "price": 685
   },
   {
-    "id": "local-37600",
-    "name": "Salsa Para Pizza",
-    "slug": "salsa-para-pizza",
-    "sku": "37600",
-    "description": "Salsa para piza heinz",
-    "brand": "HEINZ",
-    "category": "Salsa y Aderezo",
-    "temperature": "Seco",
-    "inStock": true,
-    "tags": [
-      "Salsa y Aderezo",
-      "HEINZ",
-      "temporada-dia-de-la-pizza",
-      "segmento-hoteles",
-      "segmento-restaurantes",
-      "segmento-centros-de-entretenimiento",
-      "segmento-bares",
-      "segmento-fast-food"
-    ],
-    "imageUrl": "images/products/salsa-para-pizza/1.webp",
-    "gallery": [
-      "images/products/salsa-para-pizza/1.webp"
-    ],
-    "minOrderQty": 1,
-    "orderStep": 1,
-    "inventoryUnit": "unidad",
-    "price": null
-  },
-  {
     "id": "local-40870",
     "name": "Mayonesa Real Sobre de 8 g Heinz®",
     "slug": "mayonesa-real-sobre-de-8-g-heinz",
@@ -1346,38 +1258,6 @@
     "orderStep": 1,
     "inventoryUnit": "unidad",
     "price": 1122
-  },
-  {
-    "id": "local-107589",
-    "name": "Queso Gouda en Barra",
-    "slug": "queso-gouda-en-barra",
-    "sku": "107589",
-    "description": "queso maduro de sabor fuerte y excelentes propiedades de gratinado y fundido.",
-    "brand": "Lactalis",
-    "category": "Quesos",
-    "temperature": "Seco",
-    "inStock": true,
-    "tags": [
-      "Quesos",
-      "Lactalis",
-      "temporada-dia-de-la-hamburguesa",
-      "temporada-dia-del-padre",
-      "temporada-f1",
-      "temporada-dia-de-la-pizza",
-      "segmento-hoteles",
-      "segmento-restaurantes",
-      "segmento-centros-de-entretenimiento",
-      "segmento-bares"
-    ],
-    "imageUrl": "images/products/queso-gouda-en-barra/1.webp",
-    "gallery": [
-      "images/products/queso-gouda-en-barra/1.webp",
-      "images/products/queso-gouda-en-barra/2.webp"
-    ],
-    "minOrderQty": 1,
-    "orderStep": 1,
-    "inventoryUnit": "unidad",
-    "price": 193
   },
   {
     "id": "local-108530",
@@ -2525,37 +2405,6 @@
     "price": 446
   },
   {
-    "id": "local-F012",
-    "name": "Pastel de 3 leches con cobertura de chocolate conejito con 12 rebanadas",
-    "slug": "pastel-de-3-leches-con-cobertura-de-chocolate-conejito-con-12-rebanadas",
-    "sku": "F012",
-    "description": "Pastel de 3 leches,  pastel de 3 leches con cobertura de chocolate conejito, pastel de 3 leches artesanal, pastel 3 leches congelado",
-    "brand": "My Sweet Garden",
-    "category": "reposteria y Postres",
-    "temperature": "Seco",
-    "inStock": true,
-    "tags": [
-      "reposteria y Postres",
-      "My Sweet Garden",
-      "temporada-dia-de-la-madre",
-      "temporada-dia-del-nino",
-      "segmento-hoteles",
-      "segmento-restaurantes",
-      "segmento-cafeterias",
-      "segmento-bares",
-      "segmento-centros-de-entretenimiento"
-    ],
-    "imageUrl": "images/products/pastel-de-3-leches-con-cobertura-de-chocolate-conejito-con-12-rebanadas/1.webp",
-    "gallery": [
-      "images/products/pastel-de-3-leches-con-cobertura-de-chocolate-conejito-con-12-rebanadas/1.webp",
-      "images/products/pastel-de-3-leches-con-cobertura-de-chocolate-conejito-con-12-rebanadas/2.webp"
-    ],
-    "minOrderQty": 1,
-    "orderStep": 1,
-    "inventoryUnit": "unidad",
-    "price": 462
-  },
-  {
     "id": "local-F016",
     "name": "Pay de Plátano de 10 rebanadas",
     "slug": "pay-de-platano-de-10-rebanadas",
@@ -3097,71 +2946,6 @@
     "price": 2923
   },
   {
-    "id": "local-82248P",
-    "name": "Pechuga Mariposa Sin Piel San Antonio",
-    "slug": "pechuga-mariposa-sin-piel-san-antonio",
-    "sku": "82248P",
-    "description": "Pechuga Mariposa San Antonio, Pechuga de pollo Sin Piel, pechuga de pollo sin hueso",
-    "brand": "SAN ANTONIO",
-    "category": "Proteina",
-    "temperature": "Seco",
-    "inStock": true,
-    "tags": [
-      "Proteina",
-      "SAN ANTONIO",
-      "temporada-dia-del-nino",
-      "temporada-f1",
-      "temporada-vacaciones-de-verano",
-      "temporada-dia-de-la-madre",
-      "temporada-dia-de-la-independencia",
-      "temporada-fin-de-ano",
-      "temporada-semana-santa-cuaresma",
-      "segmento-hoteles",
-      "segmento-restaurantes",
-      "segmento-bares"
-    ],
-    "imageUrl": "images/products/pechuga-mariposa-sin-piel-san-antonio/1.webp",
-    "gallery": [
-      "images/products/pechuga-mariposa-sin-piel-san-antonio/1.webp"
-    ],
-    "minOrderQty": 1,
-    "orderStep": 1,
-    "inventoryUnit": "unidad",
-    "price": 1538
-  },
-  {
-    "id": "local-PT90608",
-    "name": "Ala Natural 1 y 2 San Antonio",
-    "slug": "ala-natural-1-y-2-san-antonio",
-    "sku": "PT90608",
-    "description": "Ala Natural 1 y 2, Alitas, Ala Natural San Antonio",
-    "brand": "SAN ANTONIO",
-    "category": "Proteina",
-    "temperature": "Seco",
-    "inStock": true,
-    "tags": [
-      "Proteina",
-      "SAN ANTONIO",
-      "temporada-f1",
-      "temporada-vacaciones-de-verano",
-      "temporada-semana-santa-cuaresma",
-      "segmento-hoteles",
-      "segmento-restaurantes",
-      "segmento-bares",
-      "segmento-centros-de-entretenimiento",
-      "segmento-escuelas",
-      "segmento-hospitales"
-    ],
-    "imageUrl": "images/products/ala-natural-1-y-2-san-antonio/1.webp",
-    "gallery": [
-      "images/products/ala-natural-1-y-2-san-antonio/1.webp"
-    ],
-    "minOrderQty": 1,
-    "orderStep": 1,
-    "inventoryUnit": "unidad",
-    "price": 109
-  },
-  {
     "id": "local-PT97189",
     "name": "Muslo Natural Deshuesado IQF",
     "slug": "muslo-natural-deshuesado-iqf",
@@ -3316,35 +3100,6 @@
     "orderStep": 1,
     "inventoryUnit": "unidad",
     "price": 423
-  },
-  {
-    "id": "local-3452",
-    "name": "Aceite de Oliva Extra Virgen Inés",
-    "slug": "aceite-de-oliva-extra-virgen-ines",
-    "sku": "3452",
-    "description": "Aceite de Oliva Extra Virgen Inés, Aceite de oliva, aceite de oliva Inés",
-    "brand": "Sesajal",
-    "category": "Aceites y Manteca",
-    "temperature": "Seco",
-    "inStock": true,
-    "tags": [
-      "Aceites y Manteca",
-      "Sesajal",
-      "temporada-dia-de-la-independencia",
-      "temporada-fin-de-ano",
-      "temporada-semana-santa-cuaresma",
-      "segmento-hoteles",
-      "segmento-restaurantes",
-      "segmento-hospitales"
-    ],
-    "imageUrl": "/images/product-placeholder.webp",
-    "gallery": [
-      "/images/product-placeholder.webp"
-    ],
-    "minOrderQty": 1,
-    "orderStep": 1,
-    "inventoryUnit": "unidad",
-    "price": null
   },
   {
     "id": "local-1021",
@@ -3578,41 +3333,6 @@
       "images/products/papa-corte-recto-3-8-con-cascara/1.webp",
       "images/products/papa-corte-recto-3-8-con-cascara/2.webp",
       "images/products/papa-corte-recto-3-8-con-cascara/3.webp"
-    ],
-    "minOrderQty": 1,
-    "orderStep": 1,
-    "inventoryUnit": "unidad",
-    "price": null
-  },
-  {
-    "id": "local-9054795",
-    "name": "Traditional Futbol goalz",
-    "slug": "traditional-futbol-goalz",
-    "sku": "9054795",
-    "description": "Papas Hash Brown con forma de balón de futbol",
-    "brand": "Simplot",
-    "category": "papa congelada",
-    "temperature": "Seco",
-    "inStock": true,
-    "tags": [
-      "papa congelada",
-      "Simplot",
-      "temporada-dia-del-nino",
-      "temporada-dia-del-padre",
-      "temporada-vacaciones-de-verano",
-      "temporada-dia-de-la-hamburguesa",
-      "temporada-semana-santa-cuaresma",
-      "segmento-delivery",
-      "segmento-hoteles",
-      "segmento-restaurantes",
-      "segmento-centros-de-entretenimiento",
-      "segmento-fast-food"
-    ],
-    "imageUrl": "images/products/traditional-futbol-goalz/1.webp",
-    "gallery": [
-      "images/products/traditional-futbol-goalz/1.webp",
-      "images/products/traditional-futbol-goalz/2.webp",
-      "images/products/traditional-futbol-goalz/3.webp"
     ],
     "minOrderQty": 1,
     "orderStep": 1,
@@ -4328,5 +4048,34 @@
     "orderStep": 1,
     "inventoryUnit": "unidad",
     "price": null
+  },
+  {
+    "id": "local-349813",
+    "name": "Il Mulino Divino",
+    "slug": "il-mulino-divino",
+    "sku": "349813",
+    "description": "Il Mulino Divino Stanislaus",
+    "brand": "Stanislaus",
+    "category": "Salsas y Aderezo",
+    "temperature": "Seco",
+    "inStock": true,
+    "tags": [
+      "Salsas y Aderezo",
+      "Stanislaus",
+      "temporada-dia-de-la-pizza",
+      "segmento-hoteles",
+      "segmento-restaurantes",
+      "segmento-fast-food",
+      "segmento-delivery",
+      "segmento-bares"
+    ],
+    "imageUrl": "images/products/il-mulino-divino/1.webp",
+    "gallery": [
+      "images/products/il-mulino-divino/1.webp",
+      "images/products/il-mulino-divino/2.webp"
+    ],
+    "minOrderQty": 1,
+    "orderStep": 1,
+    "inventoryUnit": "unidad"
   }
 ]

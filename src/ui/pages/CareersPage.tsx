@@ -190,7 +190,7 @@ export function CareersPage() {
                           Publicado el {formatDate(job.postedAt)}
                         </span>
                         <a
-                          href="/contact"
+                          href={`/contact?categoria=${encodeURIComponent("Quiero trabajar con ustedes")}&vacante=${encodeURIComponent(job.title)}`}
                           className="inline-flex items-center gap-2 rounded bg-brand-500 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
                         >
                           Aplicar Ahora

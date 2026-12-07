@@ -32,6 +32,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       githubPagesSpaFallbacks([
         "horeca",
+        "horeca/gracias",
         "quienes-somos",
         "productos",
         "marcas",
@@ -39,7 +40,12 @@ export default defineConfig(({ mode }) => {
         "blog",
         "trabaja-con-nosotros",
         "contact",
+        "contacto",
         "cotizacion",
+        "cotizar",
+        "clientes",
+        "catalogo",
+        "nosotros",
       ]),
     ],
     server: {

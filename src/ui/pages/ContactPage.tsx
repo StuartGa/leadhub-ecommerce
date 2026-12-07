@@ -82,8 +82,8 @@ export function ContactPage() {
                   <p className="pt-2"><strong>Correo</strong></p>
                   <a href="mailto:info@alimentosconvenientes.com.mx" className="text-brand-700 hover:text-brand-900">info@alimentosconvenientes.com.mx</a>
                   <p className="pt-2"><strong>Horario de Atención</strong></p>
-                  <p>Lunes a Viernes: 8:30 – 17:00</p>
-                  <p>Sábado: 9:00 – 13:00</p>
+                  <p>Lunes a Viernes: 8:30 – 17:30</p>
+                  <p>Sábado: 9:00 – 13:30</p>
                 </div>
               </div>
 

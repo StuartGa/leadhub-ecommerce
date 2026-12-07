@@ -36,7 +36,7 @@ export function useGHLIntegration() {
         });
 
         if (!response.ok) {
-          throw new Error("The request could not be completed. Please try again.");
+          throw new Error("No se pudo completar la solicitud. Intente de nuevo en unos momentos.");
         }
 
         setStatus("success");

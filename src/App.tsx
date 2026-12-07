@@ -1,14 +1,11 @@
-import { Suspense, useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Suspense } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 import { lazyWithRetry } from "./application/utils/lazyWithRetry";
+import { useLandingAnalytics } from "./application/hooks/useLandingAnalytics";
 import { usePageTracking } from "./application/hooks/usePageTracking";
 import { useTrackingConsent } from "./application/hooks/useTrackingConsent";
-import {
-  loadGA4,
-  loadGTM,
-  loadMetaPixel,
-} from "./application/services/trackingService";
+import { isHorecaPath } from "./application/utils/isHorecaPath";
 import type { TrackingPreferences } from "./domain/types/tracking";
 import { QuoteCartProvider } from "./application/contexts/QuoteCartContext";
 import { CookieConsentBanner } from "./ui/components/tracking/CookieConsentBanner";
@@ -58,6 +55,11 @@ const HorecaLandingPage = lazyWithRetry(() =>
     default: m.HorecaLandingPage,
   })),
 );
+const HorecaThankYouPage = lazyWithRetry(() =>
+  import("./ui/pages/HorecaThankYouPage").then((m) => ({
+    default: m.HorecaThankYouPage,
+  })),
+);
 const NotFoundPage = lazyWithRetry(() =>
   import("./ui/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })),
 );
@@ -88,6 +90,15 @@ function AppContent() {
           <Route path="/cotizacion" element={<QuotePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/horeca" element={<HorecaLandingPage />} />
+          <Route path="/horeca/gracias" element={<HorecaThankYouPage />} />
+          {/* Legacy URLs from previous website / Google Search */}
+          <Route path="/clientes" element={<Navigate to="/" replace />} />
+          <Route path="/cliente" element={<Navigate to="/" replace />} />
+          <Route path="/contacto" element={<Navigate to="/contact" replace />} />
+          <Route path="/contacto/" element={<Navigate to="/contact" replace />} />
+          <Route path="/nosotros" element={<Navigate to="/quienes-somos" replace />} />
+          <Route path="/catalogo" element={<Navigate to="/productos" replace />} />
+          <Route path="/cotizar" element={<Navigate to="/cotizacion" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
@@ -95,8 +106,15 @@ function AppContent() {
   );
 }
 
-function AppShell() {
+function AppShell({
+  canUseAnalytics,
+  canUseMarketing,
+}: {
+  canUseAnalytics: boolean;
+  canUseMarketing: boolean;
+}) {
   usePageTracking();
+  useLandingAnalytics(canUseAnalytics, canUseMarketing);
 
   return (
     <>
@@ -118,7 +136,7 @@ function AppChrome({
   customize: (preferences: TrackingPreferences) => void;
 }) {
   const { pathname } = useLocation();
-  const isHorecaLanding = pathname === "/horeca" || pathname.endsWith("/horeca");
+  const isHorecaLanding = isHorecaPath(pathname);
 
   return (
     <>
@@ -135,7 +153,7 @@ function AppChrome({
   );
 }
 
-export function App() {
+function AppProviders() {
   const {
     acceptAll,
     rejectAll,
@@ -145,32 +163,26 @@ export function App() {
     canUseMarketing,
   } = useTrackingConsent();
 
-  useEffect(() => {
-    const gtmId = import.meta.env.VITE_GTM_ID;
-    const ga4Id = import.meta.env.VITE_GA4_ID;
-    const metaPixelId = import.meta.env.VITE_META_PIXEL_ID;
+  return (
+    <QuoteCartProvider>
+      <AppShell
+        canUseAnalytics={canUseAnalytics}
+        canUseMarketing={canUseMarketing}
+      />
+      <AppChrome
+        hasConsent={hasConsent}
+        acceptAll={acceptAll}
+        rejectAll={rejectAll}
+        customize={customize}
+      />
+    </QuoteCartProvider>
+  );
+}
 
-    if (canUseAnalytics) {
-      if (gtmId) loadGTM(gtmId);
-      if (ga4Id) loadGA4(ga4Id);
-    }
-
-    if (canUseMarketing) {
-      if (metaPixelId) loadMetaPixel(metaPixelId);
-    }
-  }, [canUseAnalytics, canUseMarketing]);
-
+export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <QuoteCartProvider>
-        <AppShell />
-        <AppChrome
-          hasConsent={hasConsent}
-          acceptAll={acceptAll}
-          rejectAll={rejectAll}
-          customize={customize}
-        />
-      </QuoteCartProvider>
+      <AppProviders />
     </BrowserRouter>
   );
 }

@@ -1,9 +1,16 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 import { useGHLIntegration } from "../../../application/hooks/useGHLIntegration";
 import { mapLeadToGHLPayload } from "../../../application/services/leadService";
+import {
+  trackFormError,
+  trackFormStart,
+  trackFormSubmitAttempt,
+  trackFormSuccess,
+} from "../../../application/services/trackingService";
 import {
   type LeadFormValues,
   leadSchema,
@@ -20,14 +27,17 @@ const inputClass =
 const labelClass = "mb-1 block text-xs font-medium text-slate-600";
 
 export function LeadForm({ compact = false }: { compact?: boolean }) {
-  const { submit, status, error, reset: resetGHL } = useGHLIntegration();
+  const navigate = useNavigate();
+  const { submit, status, error } = useGHLIntegration();
   const [honeypot, setHoneypot] = useState("");
+  const formStartedRef = useRef(false);
+  const lastSubmitRef = useRef<LeadFormValues | null>(null);
+  const trackedStatusRef = useRef<string>("idle");
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-    reset,
   } = useForm<LeadFormValues>({
     resolver: zodResolver(leadSchema),
     defaultValues: {
@@ -35,7 +45,37 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
     },
   });
 
+  const markFormStarted = () => {
+    if (formStartedRef.current) return;
+    formStartedRef.current = true;
+    trackFormStart();
+  };
+
+  useEffect(() => {
+    if (status === trackedStatusRef.current) return;
+    trackedStatusRef.current = status;
+
+    const ctx = {
+      businessType: lastSubmitRef.current?.businessType,
+      productInterest: lastSubmitRef.current?.productInterest,
+      state: lastSubmitRef.current?.state,
+    };
+
+    if (status === "success") {
+      trackFormSuccess(ctx);
+      navigate("/horeca/gracias", { replace: true });
+    } else if (status === "error") {
+      trackFormError({ ...ctx, errorMessage: error ?? undefined });
+    }
+  }, [status, error, navigate]);
+
   const onSubmit = async (data: LeadFormValues) => {
+    lastSubmitRef.current = data;
+    trackFormSubmitAttempt({
+      businessType: data.businessType,
+      productInterest: data.productInterest,
+      state: data.state,
+    });
     const payload = mapLeadToGHLPayload(data);
     await submit(payload, "landing-horeca", honeypot);
   };
@@ -61,38 +101,8 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
         aria-live="polite"
       >
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
-            <svg
-              className="h-7 w-7 text-green-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-          </div>
-          <h2 className="text-xl font-semibold text-slate-900">
-            ¡Solicitud enviada!
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            Un asesor se pondrá en contacto contigo pronto.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              resetGHL();
-              reset();
-            }}
-            className="mt-6 cursor-pointer rounded bg-brand-500 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none"
-          >
-            Enviar otra solicitud
-          </button>
+          <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-brand-200 border-t-brand-600" />
+          <p className="text-sm text-slate-600">Redirigiendo…</p>
         </div>
       </div>
     );
@@ -106,8 +116,10 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
+        onFocusCapture={markFormStarted}
         noValidate
         className={formGapClass}
+        data-track-form="lead_horeca"
       >
         <input
           type="text"

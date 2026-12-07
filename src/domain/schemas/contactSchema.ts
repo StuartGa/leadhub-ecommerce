@@ -63,6 +63,7 @@ export const PRODUCT_CATEGORIES = [
   "Verduras y Leguminosas",
   "Quesos",
   "Quiero ser proveedor",
+  "Quiero trabajar con ustedes",
 ] as const;
 
 export const contactSchema = z.object({

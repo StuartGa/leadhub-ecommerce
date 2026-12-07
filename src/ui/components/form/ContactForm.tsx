@@ -48,6 +48,31 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
     trigger("categories");
   }, [selectedCategories, setValue, trigger]);
 
+  // Prefill from careers "Aplicar Ahora" links (?categoria=&vacante=)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const categoria = params.get("categoria")?.trim();
+    const vacante = params.get("vacante")?.trim();
+
+    if (
+      categoria &&
+      PRODUCT_CATEGORIES.includes(categoria as (typeof PRODUCT_CATEGORIES)[number])
+    ) {
+      setSelectedCategories((prev) =>
+        prev.includes(categoria) ? prev : [...prev, categoria],
+      );
+    }
+
+    if (vacante) {
+      setValue(
+        "message",
+        `Me interesa aplicar a la vacante: ${vacante}.\n\nAdjunto / describo mi experiencia:`,
+        { shouldValidate: false },
+      );
+      setValue("businessType", "Otro", { shouldValidate: false });
+    }
+  }, [setValue]);
+
   const watchedValues = watch();
 
   useEffect(() => {

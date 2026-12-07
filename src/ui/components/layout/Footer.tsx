@@ -134,11 +134,11 @@ export function Footer() {
             <ul className="flex flex-col gap-2 font-sans text-sm text-slate-300">
               <li className="flex justify-between">
                 <span className="text-slate-400">Lun - Vie:</span>
-                <span className="font-medium">8:30 – 17:00</span>
+                <span className="font-medium">8:30 – 17:30</span>
               </li>
               <li className="flex justify-between">
                 <span className="text-slate-400">Sábado:</span>
-                <span className="font-medium">9:00 – 13:00</span>
+                <span className="font-medium">9:00 – 13:30</span>
               </li>
               <li className="flex justify-between">
                 <span className="text-slate-400">Domingo:</span>

@@ -9,13 +9,17 @@ const LEGAL_LABELS = [
 
 export function LandingFooter() {
   return (
-    <footer className="bg-brand-900 text-white">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-10 md:flex-row md:items-center md:gap-10 lg:gap-14">
+    <footer
+      data-track-section="footer"
+      data-track-label="Footer"
+      className="bg-brand-900 text-white"
+    >
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-6 py-7 md:flex-row md:items-center md:gap-8 lg:gap-10">
         <div className="shrink-0">
           <img
             src={LOGO_WHITE}
             alt="Alimentos Convenientes san patric"
-            className="h-14 w-auto sm:h-16"
+            className="h-12 w-auto sm:h-14"
           />
         </div>
 

@@ -1,63 +1,36 @@
-import { Resend } from "resend";
-
 import { resolveNotificationEmails } from "./notification-emails.mjs";
+import { sendTransactionalEmail } from "./send-transactional-email.mjs";
 
-/**
- * Optional Resend integration for formatted quote-request notifications.
- * Requires RESEND_API_KEY and QUOTE_NOTIFICATION_EMAIL in Vercel env.
- */
+const DEFAULT_QUOTE_FROM = "San Patric Cotizaciones <onboarding@resend.dev>";
+const DEFAULT_LANDING_FROM = "San Patric Leads <onboarding@resend.dev>";
+
+function resolveFromAddress(kind) {
+  if (kind === "landing") {
+    return (
+      process.env.LANDING_EMAIL_FROM?.trim() ||
+      process.env.EMAIL_FROM?.trim() ||
+      process.env.QUOTE_EMAIL_FROM?.trim() ||
+      DEFAULT_LANDING_FROM
+    );
+  }
+
+  return (
+    process.env.QUOTE_EMAIL_FROM?.trim() ||
+    process.env.EMAIL_FROM?.trim() ||
+    DEFAULT_QUOTE_FROM
+  );
+}
+
 export async function sendQuoteRequestEmail({ subject, html, replyTo }) {
-  const apiKey = process.env.RESEND_API_KEY;
   const to = resolveNotificationEmails(process.env.QUOTE_NOTIFICATION_EMAIL);
-  const from =
-    process.env.QUOTE_EMAIL_FROM ?? "San Patric Cotizaciones <onboarding@resend.dev>";
+  const from = resolveFromAddress("quote");
 
-  if (!apiKey || to.length === 0) {
-    return { sent: false, reason: "email_not_configured" };
-  }
-
-  const resend = new Resend(apiKey);
-
-  const { data, error } = await resend.emails.send({
-    from,
-    to,
-    subject,
-    html,
-    replyTo,
-  });
-
-  if (error) {
-    throw new Error(`Resend error: ${error.message ?? JSON.stringify(error)}`);
-  }
-
-  return { sent: true, id: data?.id };
+  return sendTransactionalEmail({ from, to, subject, html, replyTo });
 }
 
 export async function sendLandingLeadEmail({ subject, html, replyTo }) {
-  const apiKey = process.env.RESEND_API_KEY;
   const to = resolveNotificationEmails(process.env.LANDING_NOTIFICATION_EMAIL);
-  const from =
-    process.env.LANDING_EMAIL_FROM ??
-    process.env.QUOTE_EMAIL_FROM ??
-    "San Patric Leads <onboarding@resend.dev>";
+  const from = resolveFromAddress("landing");
 
-  if (!apiKey || to.length === 0) {
-    return { sent: false, reason: "email_not_configured" };
-  }
-
-  const resend = new Resend(apiKey);
-
-  const { data, error } = await resend.emails.send({
-    from,
-    to,
-    subject,
-    html,
-    replyTo,
-  });
-
-  if (error) {
-    throw new Error(`Resend error: ${error.message ?? JSON.stringify(error)}`);
-  }
-
-  return { sent: true, id: data?.id };
+  return sendTransactionalEmail({ from, to, subject, html, replyTo });
 }

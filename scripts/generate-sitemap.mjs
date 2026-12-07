@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
 
-const CANONICAL_BASE = "https://stuartga.github.io/leadhub-ecommerce";
+const CANONICAL_BASE = "https://www.alimentosconvenientes.com.mx";
 const TODAY = new Date().toISOString().slice(0, 10);
 
 function slugify(value) {

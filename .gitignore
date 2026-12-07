@@ -54,3 +54,15 @@ public/landing/stanislaus-products.svg
 public/landing/stanislaus-tomatoes.jpg
 public/landing/testimonials-bg.svg
 scripts/capture-horeca-preview.mjs
+.env*
+
+# Local site backups (cPanel FTP archives)
+backups/
+
+# Local PDF tooling / temp
+.venv-pdf/
+docs/.chrome-profile/
+docs/*.pdf.png
+
+# Local Whisper transcription env (audio → text helpers)
+.venv-whisper/

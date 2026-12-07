@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS LaunchAgent — backup semanal del sitio Alimentos Convenientes.
+
+  1. Copia este archivo a:
+       ~/Library/LaunchAgents/com.alimentos.site-backup.plist
+  2. Edita rutas y CPANEL_PASS.
+  3. Carga:
+       launchctl load ~/Library/LaunchAgents/com.alimentos.site-backup.plist
+  4. Probar ya:
+       launchctl start com.alimentos.site-backup
+
+  Corre todos los domingos a las 03:00 hora local.
+-->
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.alimentos.site-backup</string>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/bin/bash</string>
+      <string>/Users/stuart/Documents/ecomerce/scripts/backup-cpanel-site.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/stuart/Documents/ecomerce</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>CPANEL_HOST</key>
+      <string>65.99.205.72</string>
+      <key>CPANEL_USER</key>
+      <string>alimen19</string>
+      <!-- Reemplaza con la contraseña real o usa un helper que lea del Keychain -->
+      <key>CPANEL_PASS</key>
+      <string>REPLACE_ME</string>
+      <key>BACKUP_DIR</key>
+      <string>/Users/stuart/Documents/ecomerce/backups/cpanel</string>
+      <key>KEEP</key>
+      <string>8</string>
+      <key>INCLUDE_PRIVATE</key>
+      <string>1</string>
+    </dict>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+      <key>Weekday</key>
+      <integer>0</integer>
+      <key>Hour</key>
+      <integer>3</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/stuart/Documents/ecomerce/backups/cpanel/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/stuart/Documents/ecomerce/backups/cpanel/launchd.err.log</string>
+  </dict>
+</plist>

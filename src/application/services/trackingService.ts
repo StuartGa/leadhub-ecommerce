@@ -201,9 +201,52 @@ export type LandingSectionId =
   | "footer"
   | "thank_you";
 
-/** Destination conversion event for `/horeca/gracias` (Ads / GTM / Meta). */
-export function trackThankYouPage(): void {
+/**
+ * One-shot gate so `/horeca/gracias` only fires destination conversions after a
+ * real form success in this tab. Prevents Ads/GA inflation from back/forward,
+ * refresh, or direct URL visits (leads are still only created on API submit).
+ */
+const HORECA_THANK_YOU_CONVERSION_KEY = "horeca_thank_you_conversion_pending";
+let horecaThankYouConversionPending = false;
+
+export function armHorecaThankYouConversion(): void {
   if (typeof window === "undefined") return;
+  horecaThankYouConversionPending = true;
+  try {
+    sessionStorage.setItem(
+      HORECA_THANK_YOU_CONVERSION_KEY,
+      String(Date.now()),
+    );
+  } catch {
+    // sessionStorage may be unavailable; in-memory flag still covers SPA redirect
+  }
+}
+
+function consumeHorecaThankYouConversion(): boolean {
+  if (typeof window === "undefined") return false;
+
+  let fromStorage = false;
+  try {
+    if (sessionStorage.getItem(HORECA_THANK_YOU_CONVERSION_KEY) != null) {
+      sessionStorage.removeItem(HORECA_THANK_YOU_CONVERSION_KEY);
+      fromStorage = true;
+    }
+  } catch {
+    // Ignore storage errors; fall back to in-memory flag below.
+  }
+
+  const armed = fromStorage || horecaThankYouConversionPending;
+  horecaThankYouConversionPending = false;
+  return armed;
+}
+
+/**
+ * Destination conversion for `/horeca/gracias` (Ads / GTM / Meta).
+ * Returns true only when a pending form-success token was consumed.
+ */
+export function trackThankYouPage(): boolean {
+  if (typeof window === "undefined") return false;
+  if (!consumeHorecaThankYouConversion()) return false;
 
   const path = window.location.pathname + window.location.search;
   const params = {
@@ -227,6 +270,8 @@ export function trackThankYouPage(): void {
       status: true,
     });
   }
+
+  return true;
 }
 
 export function trackSectionView(
@@ -294,6 +339,9 @@ export function trackFormSuccess(ctx: LeadFormTrackingContext = {}): void {
     product_interest: ctx.productInterest,
     lead_state: ctx.state,
   };
+
+  // Arms a one-shot token consumed on `/horeca/gracias` for destination conversions.
+  armHorecaThankYouConversion();
 
   trackEvent("generate_lead", params);
   trackEvent("form_submit_success", params);

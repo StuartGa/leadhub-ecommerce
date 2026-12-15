@@ -11,8 +11,18 @@ The site already pushes these `dataLayer` events on `/horeca` and `/horeca/graci
 - `form_submit_error`
 - `section_view`
 - `cta_click`
-- **`thank_you_page_view`** (en `/horeca/gracias` — conversión de destino)
-- **`conversion`** (alias para Ads; `conversion_id: horeca_lead`)
+- **`thank_you_page_view`** (en `/horeca/gracias` — conversión de destino; **solo una vez** tras un envío exitoso en esa pestaña)
+- **`conversion`** (alias para Ads; `conversion_id: horeca_lead`; mismo candado one-shot)
+
+### Anti-duplicación (back / refresh / URL directa)
+
+Tras `form_submit_success`, el front arma un token en `sessionStorage`. `/horeca/gracias` solo dispara `thank_you_page_view`, `conversion` y Meta `CompleteRegistration` si consume ese token. Si el usuario:
+
+- vuelve con “Atrás” / “Adelante”,
+- refresca la thank-you, o
+- abre `/horeca/gracias` sin haber enviado el form,
+
+**no** se re-dispara la conversión de destino. El `pageview` normal de la página sí puede seguir apareciendo (tráfico), pero no cuenta como lead. El lead en API/correo solo se crea en el `POST` del formulario.
 
 ## 1) Variable — GA4 Measurement ID
 
@@ -53,7 +63,7 @@ Create one trigger per event (tipo **Evento personalizado**):
 2. Condición: `Page Path` **contiene** `/horeca/gracias`
 3. Nombre: `PV - horeca gracias`
 
-Úsalo para tags de conversión de Google Ads / Meta que midan por URL de destino.
+**No uses este trigger para conversión de Ads/Meta.** Dispara en cada visita a la URL (back/refresh) y re-infla leads. Para conversión usa `CE - thank_you_page_view` o `CE - conversion` (protegidos en el front) o `CE - generate_lead`.
 
 ## 4) Tags — GA4 Event
 
@@ -107,5 +117,7 @@ Minimum viable (if short on time): only create event tags for:
 
 1. GTM → **Vista previa** → enviar el form en `/horeca/`
 2. Confirmar redirect a `/horeca/gracias/`
-3. En thank you deben aparecer: `pageview`, `thank_you_page_view`, `conversion`, `section_view` (`thank_you`)
+3. En thank you (primer aterrizaje tras submit) deben aparecer: `pageview`, `thank_you_page_view`, `conversion`, `section_view` (`thank_you`)
 4. GA4 → **Tiempo real** → eventos `thank_you_page_view`
+5. Anti-dupe: desde thank you → “Volver a la página” → Atrás a `/horeca/gracias` → **no** debe reaparecer `thank_you_page_view` / `conversion` (sí puede haber `pageview`)
+6. Refresh en `/horeca/gracias` → tampoco debe re-disparar `thank_you_page_view` / `conversion`

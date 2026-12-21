@@ -40,6 +40,11 @@ export function pushDataLayer(payload: DataLayerObject): void {
   window.dataLayer?.push(payload);
 }
 
+let gtmOwnsGa4Events = false;
+let lastDataLayerPageView = "";
+let lastGtagPageView = "";
+let lastMetaPageView = "";
+
 export function trackEvent(
   eventName: string,
   params: DataLayerObject = {},
@@ -51,7 +56,9 @@ export function trackEvent(
     ...params,
   });
 
-  if (typeof window.gtag === "function") {
+  // GTM already forwards these dataLayer events to GA4. A direct gtag call
+  // would record the same lead, submit, or section view a second time.
+  if (!gtmOwnsGa4Events && typeof window.gtag === "function") {
     window.gtag("event", eventName, params);
   }
 }
@@ -62,8 +69,12 @@ export function loadGTM(gtmId: string): void {
   }
 
   const flagKey = `gtm_${gtmId}`;
-  if ((window as unknown as Record<string, unknown>)[flagKey]) return;
+  if ((window as unknown as Record<string, unknown>)[flagKey]) {
+    gtmOwnsGa4Events = true;
+    return;
+  }
   (window as unknown as Record<string, unknown>)[flagKey] = true;
+  gtmOwnsGa4Events = true;
 
   ensureDataLayer();
   window.dataLayer?.push({
@@ -101,9 +112,9 @@ export function loadGA4(measurementId: string): void {
   window.gtag = gtag;
 
   gtag("js", new Date());
-  // First hit must go out even if React pageview ran before gtag existed.
+  // Page views are sent once from trackPageView after gtag exists.
   gtag("config", measurementId, {
-    send_page_view: true,
+    send_page_view: false,
     page_path: window.location.pathname + window.location.search,
   });
 }
@@ -153,7 +164,6 @@ export function loadMetaPixel(pixelId: string): void {
   document.head.appendChild(script);
 
   window.fbq?.("init", pixelId);
-  window.fbq?.("track", "PageView");
 }
 
 export function trackPageView(path: string): void {
@@ -166,16 +176,22 @@ export function trackPageView(path: string): void {
       ? "landing_horeca"
       : "site";
 
-  pushDataLayer({
-    event: "pageview",
-    page: path,
-    page_path: path,
-    page_location: window.location.href,
-    page_title: document.title,
-    page_type: pageType,
-  });
+  if (lastDataLayerPageView !== path) {
+    lastDataLayerPageView = path;
+    pushDataLayer({
+      event: "pageview",
+      page: path,
+      page_path: path,
+      page_location: window.location.href,
+      page_title: document.title,
+      page_type: pageType,
+    });
+  }
 
-  if (typeof window.gtag === "function") {
+  // GTM does not emit GA4 page_view in this container, so direct GA4 still owns it.
+  // Send it once per path, including the re-emit after gtag finishes loading.
+  if (typeof window.gtag === "function" && lastGtagPageView !== path) {
+    lastGtagPageView = path;
     window.gtag("event", "page_view", {
       page_path: path,
       page_location: window.location.href,
@@ -184,7 +200,8 @@ export function trackPageView(path: string): void {
     });
   }
 
-  if (typeof window.fbq === "function") {
+  if (typeof window.fbq === "function" && lastMetaPageView !== path) {
+    lastMetaPageView = path;
     window.fbq("track", "PageView");
   }
 }

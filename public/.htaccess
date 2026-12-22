@@ -5,6 +5,11 @@
   RewriteEngine On
   RewriteBase /
 
+  # Serve the real HTML file for the landing directory so a stale
+  # directory-index cache cannot keep an older JS bundle alive.
+  RewriteRule ^horeca/?$ horeca/index.html [L]
+  RewriteRule ^horeca/gracias/?$ horeca/gracias/index.html [L]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
@@ -18,4 +23,9 @@
     Header set Pragma "no-cache"
     Header set Expires "0"
   </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/horeca/?$# || %{REQUEST_URI} =~ m#^/horeca/gracias/?$#">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </If>
 </IfModule>

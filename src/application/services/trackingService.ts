@@ -4,7 +4,6 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -21,12 +20,11 @@ function isPlaceholderId(id: string): boolean {
 
 export function isConfiguredTrackingId(
   id: string | undefined,
-  kind: "gtm" | "ga4" | "meta",
+  kind: "gtm" | "ga4",
 ): boolean {
   if (!id || isPlaceholderId(id)) return false;
   if (kind === "gtm") return /^GTM-[A-Z0-9]+$/i.test(id);
-  if (kind === "ga4") return /^G-[A-Z0-9]+$/i.test(id);
-  return /^\d{8,}$/.test(id);
+  return /^G-[A-Z0-9]+$/i.test(id);
 }
 
 export function ensureDataLayer(): void {
@@ -43,7 +41,6 @@ export function pushDataLayer(payload: DataLayerObject): void {
 let gtmOwnsGa4Events = false;
 let lastDataLayerPageView = "";
 let lastGtagPageView = "";
-let lastMetaPageView = "";
 
 export function trackEvent(
   eventName: string,
@@ -119,53 +116,6 @@ export function loadGA4(measurementId: string): void {
   });
 }
 
-export function loadMetaPixel(pixelId: string): void {
-  if (
-    !isConfiguredTrackingId(pixelId, "meta") ||
-    typeof window === "undefined"
-  ) {
-    return;
-  }
-
-  const flagKey = `fbq_${pixelId}`;
-  if ((window as unknown as Record<string, unknown>)[flagKey]) return;
-  (window as unknown as Record<string, unknown>)[flagKey] = true;
-
-  const fbq = function (...args: unknown[]) {
-    const fn = fbq as unknown as {
-      callMethod?: (...a: unknown[]) => void;
-      queue: unknown[];
-    };
-    if (fn.callMethod) {
-      fn.callMethod(...args);
-    } else {
-      fn.queue.push(args);
-    }
-  } as unknown as ((...args: unknown[]) => void) & {
-    push: (...args: unknown[]) => void;
-    loaded: boolean;
-    version: string;
-    queue: unknown[];
-    callMethod?: (...args: unknown[]) => void;
-  };
-
-  if (!window.fbq) {
-    window.fbq = fbq;
-  }
-
-  fbq.push = fbq;
-  fbq.loaded = true;
-  fbq.version = "2.0";
-  fbq.queue = [];
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://connect.facebook.net/en_US/fbevents.js";
-  document.head.appendChild(script);
-
-  window.fbq?.("init", pixelId);
-}
-
 export function trackPageView(path: string): void {
   if (typeof window === "undefined") return;
 
@@ -198,11 +148,6 @@ export function trackPageView(path: string): void {
       page_title: document.title,
       page_type: pageType,
     });
-  }
-
-  if (typeof window.fbq === "function" && lastMetaPageView !== path) {
-    lastMetaPageView = path;
-    window.fbq("track", "PageView");
   }
 }
 
@@ -281,13 +226,6 @@ export function trackThankYouPage(): boolean {
     conversion_id: "horeca_lead",
   });
 
-  if (typeof window.fbq === "function") {
-    window.fbq("track", "CompleteRegistration", {
-      content_name: "HORECA Lead Thank You",
-      status: true,
-    });
-  }
-
   return true;
 }
 
@@ -362,13 +300,6 @@ export function trackFormSuccess(ctx: LeadFormTrackingContext = {}): void {
 
   trackEvent("generate_lead", params);
   trackEvent("form_submit_success", params);
-
-  if (typeof window.fbq === "function") {
-    window.fbq("track", "Lead", {
-      content_name: params.form_name,
-      status: true,
-    });
-  }
 }
 
 export function trackFormError(

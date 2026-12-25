@@ -40,7 +40,7 @@ export function HorecaLandingPage() {
   return (
     <div className="flex flex-col overflow-x-clip overscroll-y-none bg-white text-slate-900 antialiased">
       <main>
-        <div className="flex flex-col lg:max-h-[100dvh] lg:min-h-[100dvh] lg:overflow-hidden">
+        <div className="flex flex-col lg:min-h-[100dvh]">
           <LandingHeroSection />
           <LandingBrandsStrip />
           <section

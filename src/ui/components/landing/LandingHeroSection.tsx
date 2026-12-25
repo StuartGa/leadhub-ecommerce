@@ -7,7 +7,7 @@ export function LandingHeroSection() {
     <section
       data-track-section="hero"
       data-track-label="Hero"
-      className="hero-section-bg relative shrink-0 overflow-hidden pb-0 lg:flex lg:min-h-0 lg:flex-1"
+      className="hero-section-bg relative shrink-0 overflow-x-hidden pb-0 lg:flex lg:min-h-0 lg:flex-1"
       style={{ backgroundImage: `url(${LANDING_ASSETS.hero})` }}
     >
       <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/40 lg:from-white lg:via-white/75 lg:to-transparent" />
@@ -33,7 +33,7 @@ export function LandingHeroSection() {
             </p>
           </div>
 
-          <div className="hidden min-h-0 flex-1 overflow-y-auto lg:block lg:max-w-[420px] lg:flex-none lg:pr-1">
+          <div className="hidden min-h-0 flex-1 lg:block lg:max-w-[420px] lg:flex-none lg:pr-1">
             <LeadForm compact />
           </div>
         </div>

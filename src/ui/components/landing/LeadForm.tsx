@@ -33,6 +33,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
   const formStartedRef = useRef(false);
   const lastSubmitRef = useRef<LeadFormValues | null>(null);
   const trackedStatusRef = useRef<string>("idle");
+  const submitButtonRef = useRef<HTMLButtonElement>(null);
 
   const {
     register,
@@ -66,6 +67,10 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
       navigate("/horeca/gracias", { replace: true });
     } else if (status === "error") {
       trackFormError({ ...ctx, errorMessage: error ?? undefined });
+      submitButtonRef.current?.scrollIntoView({
+        block: "center",
+        behavior: "smooth",
+      });
     }
   }, [status, error, navigate]);
 
@@ -306,15 +311,19 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
         )}
 
         {status === "error" && error && (
-          <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p
+            className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            role="alert"
+          >
             {error}
           </p>
         )}
 
         <button
+          ref={submitButtonRef}
           type="submit"
           disabled={status === "loading"}
-          className={`mt-1 w-full cursor-pointer rounded-md bg-brand-600 text-xs font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-brand-800 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${compact ? "py-2.5" : "py-3.5"}`}
+          className={`sticky bottom-2 z-10 mt-1 w-full cursor-pointer rounded-md bg-brand-600 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-md transition-colors hover:bg-brand-800 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${compact ? "py-2.5" : "py-3.5"}`}
         >
           {status === "loading" ? "Enviando…" : "Enviar solicitud"}
         </button>

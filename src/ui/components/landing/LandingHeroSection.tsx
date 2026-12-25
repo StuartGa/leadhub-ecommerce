@@ -7,9 +7,16 @@ export function LandingHeroSection() {
     <section
       data-track-section="hero"
       data-track-label="Hero"
-      className="hero-section-bg relative shrink-0 overflow-x-hidden pb-0 lg:flex lg:min-h-0 lg:flex-1"
-      style={{ backgroundImage: `url(${LANDING_ASSETS.hero})` }}
+      className="relative shrink-0 overflow-x-hidden pb-0 lg:flex lg:min-h-0 lg:flex-1"
     >
+      <img
+        src={LANDING_ASSETS.hero}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[80%_center] lg:object-center"
+      />
       <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/40 lg:from-white lg:via-white/75 lg:to-transparent" />
 
       <div className="relative mx-auto flex w-full max-w-[1200px] flex-col px-4 py-2.5 sm:px-6 sm:py-3 lg:h-full lg:py-4">
@@ -18,6 +25,7 @@ export function LandingHeroSection() {
             src={LOGO_COLOR}
             alt="Alimentos Convenientes san patric"
             className="h-9 w-auto sm:h-12 lg:h-14"
+            decoding="async"
           />
         </div>
 

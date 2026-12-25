@@ -9,6 +9,9 @@ export function LandingProductCard({ product }: { product: LandingFeaturedProduc
           alt={product.name}
           className="h-full w-full object-contain"
           loading="lazy"
+          decoding="async"
+          width={800}
+          height={800}
         />
       </div>
       <div className="border-t border-slate-100 bg-slate-50/50 px-3 py-2.5 text-center sm:px-4 sm:py-3">

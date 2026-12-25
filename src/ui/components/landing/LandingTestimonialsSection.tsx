@@ -51,6 +51,8 @@ export function LandingTestimonialsSection() {
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover object-center"
+        loading="lazy"
+        decoding="async"
       />
       <div className="absolute inset-0 bg-brand-900/85" />
 

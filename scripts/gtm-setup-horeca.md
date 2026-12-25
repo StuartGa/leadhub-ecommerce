@@ -16,7 +16,7 @@ The site already pushes these `dataLayer` events on `/horeca` and `/horeca/graci
 
 ### Anti-duplicación (back / refresh / URL directa)
 
-Tras `form_submit_success`, el front arma un token en `sessionStorage`. `/horeca/gracias` solo dispara `thank_you_page_view`, `conversion` y Meta `CompleteRegistration` si consume ese token. Si el usuario:
+Tras `form_submit_success`, el front arma un token en `sessionStorage`. `/horeca/gracias` solo dispara `thank_you_page_view` y `conversion` si consume ese token. Meta Pixel se dispara desde GTM con esos eventos de dataLayer, no desde el código del sitio. Si el usuario:
 
 - vuelve con “Atrás” / “Adelante”,
 - refresca la thank-you, o

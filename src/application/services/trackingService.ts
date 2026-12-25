@@ -4,7 +4,6 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -21,12 +20,11 @@ function isPlaceholderId(id: string): boolean {
 
 export function isConfiguredTrackingId(
   id: string | undefined,
-  kind: "gtm" | "ga4" | "meta",
+  kind: "gtm" | "ga4",
 ): boolean {
   if (!id || isPlaceholderId(id)) return false;
   if (kind === "gtm") return /^GTM-[A-Z0-9]+$/i.test(id);
-  if (kind === "ga4") return /^G-[A-Z0-9]+$/i.test(id);
-  return /^\d{8,}$/.test(id);
+  return /^G-[A-Z0-9]+$/i.test(id);
 }
 
 export function ensureDataLayer(): void {
@@ -40,6 +38,10 @@ export function pushDataLayer(payload: DataLayerObject): void {
   window.dataLayer?.push(payload);
 }
 
+let gtmOwnsGa4Events = false;
+let lastDataLayerPageView = "";
+let lastGtagPageView = "";
+
 export function trackEvent(
   eventName: string,
   params: DataLayerObject = {},
@@ -51,7 +53,9 @@ export function trackEvent(
     ...params,
   });
 
-  if (typeof window.gtag === "function") {
+  // GTM already forwards these dataLayer events to GA4. A direct gtag call
+  // would record the same lead, submit, or section view a second time.
+  if (!gtmOwnsGa4Events && typeof window.gtag === "function") {
     window.gtag("event", eventName, params);
   }
 }
@@ -62,8 +66,12 @@ export function loadGTM(gtmId: string): void {
   }
 
   const flagKey = `gtm_${gtmId}`;
-  if ((window as unknown as Record<string, unknown>)[flagKey]) return;
+  if ((window as unknown as Record<string, unknown>)[flagKey]) {
+    gtmOwnsGa4Events = true;
+    return;
+  }
   (window as unknown as Record<string, unknown>)[flagKey] = true;
+  gtmOwnsGa4Events = true;
 
   ensureDataLayer();
   window.dataLayer?.push({
@@ -101,59 +109,11 @@ export function loadGA4(measurementId: string): void {
   window.gtag = gtag;
 
   gtag("js", new Date());
-  // First hit must go out even if React pageview ran before gtag existed.
+  // Page views are sent once from trackPageView after gtag exists.
   gtag("config", measurementId, {
-    send_page_view: true,
+    send_page_view: false,
     page_path: window.location.pathname + window.location.search,
   });
-}
-
-export function loadMetaPixel(pixelId: string): void {
-  if (
-    !isConfiguredTrackingId(pixelId, "meta") ||
-    typeof window === "undefined"
-  ) {
-    return;
-  }
-
-  const flagKey = `fbq_${pixelId}`;
-  if ((window as unknown as Record<string, unknown>)[flagKey]) return;
-  (window as unknown as Record<string, unknown>)[flagKey] = true;
-
-  const fbq = function (...args: unknown[]) {
-    const fn = fbq as unknown as {
-      callMethod?: (...a: unknown[]) => void;
-      queue: unknown[];
-    };
-    if (fn.callMethod) {
-      fn.callMethod(...args);
-    } else {
-      fn.queue.push(args);
-    }
-  } as unknown as ((...args: unknown[]) => void) & {
-    push: (...args: unknown[]) => void;
-    loaded: boolean;
-    version: string;
-    queue: unknown[];
-    callMethod?: (...args: unknown[]) => void;
-  };
-
-  if (!window.fbq) {
-    window.fbq = fbq;
-  }
-
-  fbq.push = fbq;
-  fbq.loaded = true;
-  fbq.version = "2.0";
-  fbq.queue = [];
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://connect.facebook.net/en_US/fbevents.js";
-  document.head.appendChild(script);
-
-  window.fbq?.("init", pixelId);
-  window.fbq?.("track", "PageView");
 }
 
 export function trackPageView(path: string): void {
@@ -166,17 +126,11 @@ export function trackPageView(path: string): void {
       ? "landing_horeca"
       : "site";
 
-  pushDataLayer({
-    event: "pageview",
-    page: path,
-    page_path: path,
-    page_location: window.location.href,
-    page_title: document.title,
-    page_type: pageType,
-  });
-
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "page_view", {
+  if (lastDataLayerPageView !== path) {
+    lastDataLayerPageView = path;
+    pushDataLayer({
+      event: "pageview",
+      page: path,
       page_path: path,
       page_location: window.location.href,
       page_title: document.title,
@@ -184,8 +138,16 @@ export function trackPageView(path: string): void {
     });
   }
 
-  if (typeof window.fbq === "function") {
-    window.fbq("track", "PageView");
+  // GTM does not emit GA4 page_view in this container, so direct GA4 still owns it.
+  // Send it once per path, including the re-emit after gtag finishes loading.
+  if (typeof window.gtag === "function" && lastGtagPageView !== path) {
+    lastGtagPageView = path;
+    window.gtag("event", "page_view", {
+      page_path: path,
+      page_location: window.location.href,
+      page_title: document.title,
+      page_type: pageType,
+    });
   }
 }
 
@@ -264,13 +226,6 @@ export function trackThankYouPage(): boolean {
     conversion_id: "horeca_lead",
   });
 
-  if (typeof window.fbq === "function") {
-    window.fbq("track", "CompleteRegistration", {
-      content_name: "HORECA Lead Thank You",
-      status: true,
-    });
-  }
-
   return true;
 }
 
@@ -345,13 +300,6 @@ export function trackFormSuccess(ctx: LeadFormTrackingContext = {}): void {
 
   trackEvent("generate_lead", params);
   trackEvent("form_submit_success", params);
-
-  if (typeof window.fbq === "function") {
-    window.fbq("track", "Lead", {
-      content_name: params.form_name,
-      status: true,
-    });
-  }
 }
 
 export function trackFormError(

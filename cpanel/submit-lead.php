@@ -8,6 +8,10 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 
+// Keep the browser request bounded even if mail or DNS stalls.
+@set_time_limit(25);
+ignore_user_abort(true);
+
 $configPath = dirname(__DIR__, 2) . '/private/submit-lead-config.php';
 if (!is_readable($configPath)) {
     http_response_code(500);
@@ -395,6 +399,9 @@ function sendMailViaMx(array $to, string $subject, string $html, string $from, s
     if (!$mxHosts) {
         $mxHosts = ['aspmx.l.google.com', 'alt1.aspmx.l.google.com'];
     }
+    // Shared hosting often blocks outbound SMTP; do not walk every MX for minutes.
+    $mxHosts = array_slice($mxHosts, 0, 2);
+    $deadline = microtime(true) + 8;
 
     $msgid = sprintf('<%s@%s>', bin2hex(random_bytes(12)), $domain);
     $headers = [
@@ -414,13 +421,16 @@ function sendMailViaMx(array $to, string $subject, string $html, string $from, s
 
     foreach ($mxHosts as $host) {
         foreach ([25, 587] as $port) {
+            if (microtime(true) >= $deadline) {
+                return false;
+            }
             $errno = 0;
             $errstr = '';
-            $fp = @fsockopen($host, $port, $errno, $errstr, 15);
+            $fp = @fsockopen($host, $port, $errno, $errstr, 3);
             if (!$fp) {
                 continue;
             }
-            stream_set_timeout($fp, 20);
+            stream_set_timeout($fp, 4);
 
             $banner = smtpRead($fp);
             if (strpos($banner, '220') !== 0) {
@@ -511,17 +521,23 @@ function sendMailLocal(array $to, string $subject, string $html, string $from, s
 
     $headerStr = implode("\r\n", $headers);
     $envelope = $fromEmail !== '' ? '-f' . $fromEmail : '';
-    $okAll = true;
+    $recipients = [];
     foreach ($to as $recipient) {
-        $ok = $envelope !== ''
-            ? @mail($recipient, $encodedSubject, $body, $headerStr, $envelope)
-            : @mail($recipient, $encodedSubject, $body, $headerStr);
-        if (!$ok) {
-            $okAll = false;
+        $recipient = trim((string) $recipient);
+        if ($recipient !== '' && filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+            $recipients[] = $recipient;
         }
     }
+    if (!$recipients) {
+        return false;
+    }
 
-    if ($okAll) {
+    // One handoff to the local MTA is faster than waiting on each inbox in sequence.
+    $ok = $envelope !== ''
+        ? @mail(implode(', ', $recipients), $encodedSubject, $body, $headerStr, $envelope)
+        : @mail(implode(', ', $recipients), $encodedSubject, $body, $headerStr);
+
+    if ($ok) {
         return true;
     }
 

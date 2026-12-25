@@ -6,7 +6,9 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 
 /** GitHub Pages serves static files only — copy SPA shell for direct deep links. */
-function githubPagesSpaFallbacks(routes: string[]) {
+function githubPagesSpaFallbacks(routes: string[], base: string) {
+  const assetBase = base.endsWith("/") ? base : `${base}/`;
+
   return {
     name: "github-pages-spa-fallbacks",
     closeBundle() {
@@ -16,7 +18,14 @@ function githubPagesSpaFallbacks(routes: string[]) {
       for (const route of routes) {
         const dir = join(dist, route);
         mkdirSync(dir, { recursive: true });
-        writeFileSync(join(dir, "index.html"), indexHtml);
+        const html =
+          route === "horeca"
+            ? indexHtml.replace(
+                "</head>",
+                `    <link rel="preload" as="image" href="${assetBase}landing/hero-pasta.webp" type="image/webp" fetchpriority="high" />\n  </head>`,
+              )
+            : indexHtml;
+        writeFileSync(join(dir, "index.html"), html);
       }
     },
   };
@@ -24,9 +33,10 @@ function githubPagesSpaFallbacks(routes: string[]) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
+  const base = env.VITE_BASE ?? "/";
 
   return {
-    base: env.VITE_BASE ?? "/",
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -46,7 +56,7 @@ export default defineConfig(({ mode }) => {
         "clientes",
         "catalogo",
         "nosotros",
-      ]),
+      ], base),
     ],
     server: {
       headers: {

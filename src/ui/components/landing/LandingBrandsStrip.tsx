@@ -19,6 +19,7 @@ function BrandLogo({
           : "h-14 w-auto max-w-[140px] object-contain sm:h-[4.25rem] sm:max-w-[180px] lg:h-24 lg:max-w-[220px]"
       }
       loading="eager"
+      decoding="async"
     />
   );
 }

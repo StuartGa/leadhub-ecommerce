@@ -106,15 +106,9 @@ function AppContent() {
   );
 }
 
-function AppShell({
-  canUseAnalytics,
-  canUseMarketing,
-}: {
-  canUseAnalytics: boolean;
-  canUseMarketing: boolean;
-}) {
+function AppShell({ canUseAnalytics }: { canUseAnalytics: boolean }) {
   usePageTracking();
-  useLandingAnalytics(canUseAnalytics, canUseMarketing);
+  useLandingAnalytics(canUseAnalytics);
 
   return (
     <>
@@ -160,15 +154,11 @@ function AppProviders() {
     customize,
     hasConsent,
     canUseAnalytics,
-    canUseMarketing,
   } = useTrackingConsent();
 
   return (
     <QuoteCartProvider>
-      <AppShell
-        canUseAnalytics={canUseAnalytics}
-        canUseMarketing={canUseMarketing}
-      />
+      <AppShell canUseAnalytics={canUseAnalytics} />
       <AppChrome
         hasConsent={hasConsent}
         acceptAll={acceptAll}
